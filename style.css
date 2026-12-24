@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 body{margin:0;text-align:center;color:#F5D77A;background:#650D19;font:18px/1.6 Georgia,serif}
 .night{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#A6192E,#8B0000 57%,#650D19);color:#F5D77A}
-header,footer{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:65px 12px}
+header{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:65px 12px}
 header:before{content:'';position:absolute;inset:15px;border:1px solid #e9bf7655;outline:1px solid #e9bf7626;outline-offset:5px;border-radius:22px;pointer-events:none}
 .sky,.sky i{position:absolute;inset:0;pointer-events:none;color:#ffda94}
 .sky i{inset:auto;animation:blink 3s infinite alternate;text-shadow:0 0 9px gold}
@@ -29,33 +29,16 @@ section{padding:90px 5%;overflow:hidden}
 dialog{border:none;border-radius:15px;color:inherit}
 dialog::backdrop{background:#200313dc}
 dialog .photo{width:min(76vw,700px);height:72vh;object-fit:contain}
-#pets{background:#650D19;color:#F5D77A}
-#pair{display:flex;justify-content:center;margin:42px auto;font-style:italic}
-#pair div{width:min(45vw,280px)}
-#pair svg,#pair img{display:block;width:100%;animation:float 2s infinite alternate}
-#pair div+div svg{scale:-1 1;animation-delay:-1s}
 .eyes{transform-origin:100px 76px;animation:wink 4s infinite}
 @keyframes wink{48%,52%{scale:1}50%{scale:1 .05}}
 .tail{transform-origin:56px 157px;animation:wag .36s infinite alternate}
 @keyframes wag{to{rotate:24deg}}
-article{margin:auto;box-shadow:0 18px 60px #36061226;border-radius:18px;overflow:hidden}
-#letter article{background:#8B0000;max-width:710px;padding:6%;outline:1px solid #dabe8e;outline-offset:-12px}
 #message{white-space:pre-line;text-align:left;font:clamp(19px,3vw,25px)/1.55 'Snell Roundhand','Segoe Print',cursive}
 strong{font-size:24px}
 hr{width:30%;border:0;border-top:1px solid #ca995d;margin:25px auto}
-#tree{color:#ffd381;font-size:26px;line-height:1;margin:32px}
-#tree div{color:#F5D77A;background:#8B0000;clip-path:polygon(50% 0,100% 100%,0 100%);margin:-9px auto 0;height:45px;padding-top:22px;font-size:16px;text-shadow:0 0 6px gold}
-#tree div:nth-child(odd){animation:blink 2s infinite alternate}
-.show{animation:rise 1.2s both}
-@keyframes rise{from{opacity:0;transform:translateY(45px)}}
 @media(max-width:750px){#player{top:19px;right:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#rail{overflow:auto}#pause{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-#photos:focus{outline:none}
-#pair div:first-child svg{animation-name:nuzzle}
-@keyframes nuzzle{50%,100%{translate:0 -6px}80%{translate:12% -8px;rotate:6deg}}
-#pair div:last-child svg{animation-name:lean;animation-delay:0s}
-@keyframes lean{50%,100%{translate:0 -6px}80%{translate:-12% -8px;rotate:-6deg}}
 
 /* Christmas carolers */
 header h1{max-width:17em;width:88%;font-size:clamp(30px,min(6vw,7svh),68px);text-wrap:balance;margin:0}
@@ -76,10 +59,10 @@ header .delivery-line{width:85%;font-style:italic;text-wrap:balance}
 .head{transform-origin:100px 120px;animation:tilt 6s infinite}
 .luna .head{animation-delay:-2s}
 @keyframes tilt{30%,65%{rotate:0deg}45%{rotate:7deg}}
-.open{opacity:0;transition:opacity .48s 2.4s;pointer-events:none}
+.open{position:fixed;inset:0;z-index:4;pointer-events:none;animation:unveil 1.2s ease-in-out forwards}
+@keyframes unveil{from{opacity:1}to{opacity:0;scale:1.045}}
+@keyframes emerge{from{opacity:.25;translate:0 14px}to{opacity:1;translate:0 0}}
 header .hint{font-style:italic;color:#ffdcab;margin:0 auto 18px}
-.cameo{display:flex;align-items:center;justify-content:center;color:#D4AF37;font-size:32px}
-.cameo svg{width:min(30vw,155px)}
 @media(max-width:620px){
  header{padding:56px 10px 38px}
  .ornament{font-size:18px}
@@ -96,9 +79,6 @@ dialog{max-width:96vw}
 #player button{background:#650D19;border-color:#D4AF37}
 header{gap:clamp(10px,2svh,24px)}
 header .ornament{color:#F5D77A}
-section+section:before{content:"────  ✦  ────";display:block;margin:-48px auto 40px;color:#D4AF37}
-#letter{background:linear-gradient(#650D19,#A6192E,#650D19)}
-#letter article{background:radial-gradient(#A6192E,#650D19);outline-color:#D4AF37}
 #message{font-family:"Snell Roundhand","Segoe Print",Georgia,serif}
 dialog{background:#650D19;border:1px solid #D4AF37}
 dialog button:first-child{position:absolute;top:8px;right:8px}
@@ -134,7 +114,6 @@ dialog button:first-child{position:absolute;top:8px;right:8px}
 #track button:focus-visible{outline:3px solid #F5D77A;outline-offset:4px}
 #track button:hover{z-index:1}
 .smile{display:none}
-footer .pup{animation:float 3s infinite alternate}
 
 #photos{position:relative;isolation:isolate}
 .gold-dust{
@@ -177,33 +156,63 @@ footer .pup{animation:float 3s infinite alternate}
   100%{transform:translate(0,var(--step))}
 }
 
-/* Christmas supper */
-#pets > h2{position:relative;bottom:18px;text-wrap:balance}
-#pets > p{position:relative;bottom:14px;text-wrap:balance}
-#pets .supper{position:relative;width:min(100%,800px);aspect-ratio:800/430;margin:42px auto;background:radial-gradient(ellipse,#A6192E99,transparent 72%)}
-#pets #pair{position:absolute;inset:7% 7% auto;justify-content:space-between;margin:0}
-#pets #pair div{width:42%}
-#pets #pair .head{translate:5px 0}
-#pets #pair .eyes{translate:4px 0}
-#pets .banquet{position:absolute;inset:0;width:100%;pointer-events:none}
-#pets .raise{transform-origin:276px 272px;animation:supper-toast 5.6s ease-in-out infinite}
-#pets .cheers{transform-origin:400px 165px;animation:supper-spark 5.6s ease-in-out infinite}
-#pets .flame{transform-box:fill-box;transform-origin:center;animation:candlelight 1.4s ease-in-out infinite alternate}
-#pets .lights{filter:drop-shadow(0 0 6px #F5D77A)}
-@keyframes supper-toast{
-  0%,18%,85%,100%{transform:translate(-11px,12px) rotate(5deg)}
-  48%,55%{transform:translate(22px,-6px) rotate(12deg)}
-  62%{transform:translate(16px,-3px) rotate(9deg)}
+/* Use the moving card's own clock so a paw tap and its tilt stay together. */
+#track button.playful{animation-name:drift,nudge;overflow:visible}
+.peek{
+  position:absolute;bottom:calc(100% - 7px);left:8%;width:clamp(52px,36%,82px);
+  aspect-ratio:200/168;overflow:hidden;pointer-events:none;
+  animation-duration:inherit;animation-delay:inherit;
 }
-@keyframes supper-spark{
-  0%,43%,74%,100%{opacity:0;transform:scale(.65)}
-  50%,58%{opacity:1;transform:scale(1)}
-  73%{opacity:0;transform:translateY(-18px)}
+.peek.right{left:auto;right:8%}
+.peek .pup{
+  display:block;width:100%;animation-name:peek;animation-timing-function:ease-in-out;
+  animation-duration:inherit;animation-delay:inherit;animation-iteration-count:infinite;
 }
-@keyframes candlelight{to{opacity:.75;transform:scale(.93,1.05) rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){#pets .raise{transform:translate(19px,-6px) rotate(12deg)}}
+.peek .feet{animation-duration:inherit;animation-delay:inherit}
+.peek .tap{
+  animation-name:pat;animation-duration:inherit;animation-delay:inherit;
+  animation-iteration-count:infinite;animation-timing-function:ease-in-out;
+}
+.peek .smile{display:block}
+#track.paused .peek *{animation-play-state:paused}
+@keyframes peek{
+  0%,43%,69%,100%{translate:0 82%}
+  47%,65%{translate:0 34%}
+  50%,56%,61%{translate:0 0}
+  53%,59%{translate:0 4%}
+}
+@keyframes pat{
+  0%,51%,55%,60%,100%{translate:0 0}
+  53%,58%{translate:0 -23px}
+}
+@keyframes nudge{
+  0%,55%,58%,60%,64%,100%{rotate:0deg}
+  56%,61%{rotate:var(--nudge)}
+}
 
-/* Full-screen memories, with the lettering above the moving cards. */
+#memories{padding:0;animation:emerge 1.2s ease-out}
+#letter{
+  padding:clamp(32px,5vh,64px) clamp(24px,2.4vw,58px);
+  background:radial-gradient(ellipse at 45% 35%,#A6192E,#650D19);
+  outline:1px solid #d4af3780;outline-offset:-12px;
+  scrollbar-width:thin;scrollbar-color:#d4af3799 #650D19;
+}
+#letter:focus-visible{outline-color:#F5D77A}
+#letter h2{font-size:clamp(30px,2.75vw,52px);text-wrap:balance;margin:8px auto 28px}
+#message{max-width:34em;margin:auto;font-size:clamp(19px,1.55vw,25px);line-height:1.55}
+@media(min-width:900px){
+  #memories{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:100dvh}
+  #letter{overflow-y:auto;min-height:0}
+  #memories #photos{min-height:0;overflow:hidden}
+  #photos #rail{--height:100dvh;height:100dvh;box-sizing:border-box}
+  #photos .memory-title{padding-top:max(60px,8vh)}
+  .memory-title h2{font-size:clamp(36px,3.8vw,60px)}
+}
+@media(max-width:899px){
+  #letter{padding:72px 8% 48px}
+  #photos{overflow:hidden}
+}
+
 #photos{padding:0;min-height:100svh}
 .memory-title{
   position:absolute;inset-inline:0;z-index:2;pointer-events:none;
