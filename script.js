@@ -1,9 +1,9 @@
 // Personalize here. All file paths are relative to index.html.
 const config = {
-  nickname: 'Catinko',
+  nickname: 'Mahal ko',
   music: "audio/snowman-piano-instrumental.mp3",
   captions: {}, // optional filename to caption mapping, e.g. {"IMG_1020.jpg":"..."}
-  message:`My {name},
+  message:`{name},
 
 We may not be able to celebrate Christmas together the way we would have wanted this year, but that doesn't mean we can't make it special in our own little way. I wanted to prepare something for you that would remind you of how much I appreciate you, how grateful I am for you, and how happy I am to have you in my life. And, of course, I wouldn't leave for Bicol without having our own little Christmas dinner together.
 
@@ -17,9 +17,9 @@ So, instead of just wishing you a Merry Christmas, let me take you somewhere nic
 
 Thank you for being such a beautiful part of my 2026. I hope that in the years to come, we'll have more photographs to look back on, more stories to tell, more places to discover, and more Christmases to call our own.
 
-There is still so much of life I look forward to experiencing with you, my {name}. And I pray that the Lord continues to bless us, guide us, and give us many more opportunities to grow together.
+There is still so much of life I look forward to experiencing with you, {name}. And I pray that the Lord continues to bless us, guide us, and give us many more opportunities to grow together.
 
-Merry Christmas, my {name}. Here's to all that we've shared and all the beautiful things still waiting for us.
+Merry Christmas, {name}. Here's to all that we've shared and all the beautiful things still waiting for us.
 
 **With all my love,**
 Your favorite person. ❤️`
@@ -28,7 +28,7 @@ Your favorite person. ❤️`
 const $ = selector=>document.querySelector(selector)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const {nickname}=config
-document.title='A Christmas Surprise for My '+nickname+' ❤️'
+document.title='A Christmas Surprise for '+nickname+' ❤️'
 document.querySelectorAll('span').forEach(el=>el.textContent=nickname)
 config.message.split('**').forEach((part,index)=>{
   const text=part.replaceAll('{name}',nickname)
