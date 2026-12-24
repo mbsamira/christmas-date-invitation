@@ -1,11 +1,6 @@
 // Personalize here. All file paths are relative to index.html.
 const config = {
   nickname: 'Catinko',
-  date: '2026-12-21', 
-  time: '18:00',
-  title: 'A Christmas Buffet Date',
-  venue: 'Circles Event Café Makati Shangri-La, Manila',
-  address: 'Ayala Avenue corner Makati Avenue, Makati City, Philippines.',
   music: "audio/snowman-piano-instrumental.mp3",
   pets: ['', ''], // optional images/brown-bully.png and images/spotted-aspin.png
   captions: {}, // optional filename to caption mapping, e.g. {"IMG_1020.jpg":"..."}
@@ -33,8 +28,8 @@ Your favorite person. ❤️`
 
 const $ = selector=>document.querySelector(selector)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-const {nickname,date,time,title,venue,address}=config
-document.title='A Christmas Date for My '+nickname+' ❤️'
+const {nickname}=config
+document.title='A Christmas Surprise for My '+nickname+' ❤️'
 document.querySelectorAll('span').forEach(el=>el.textContent=nickname)
 config.message.split('**').forEach((part,index)=>{
   const text=part.replaceAll('{name}',nickname)
@@ -44,19 +39,6 @@ config.message.split('**').forEach((part,index)=>{
     $('#message').append(emphasis)
   }else $('#message').append(text)
 })
-for(const key of ['title','venue','address']) $('#'+key).textContent=config[key]
-
-const start=new Date(date+'T'+time+':00+08:00')
-if(date && time && !isNaN(start)){
-  const format=options=>start.toLocaleString("en-US",{...options,timeZone:"Asia/Manila"})
-  $("#when").textContent=format({dateStyle:"long"})+" · "+format({timeStyle:"short"})
-  const stamp=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Christmas Date//EN','BEGIN:VEVENT',
-    'UID:'+stamp(start)+'@christmas.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),
-    'SUMMARY:'+title,'LOCATION:'+venue.replaceAll(',', '\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
-  $('#calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))
-  $('#calendar').hidden=false
-}
 
 const random=Math.random
 document.querySelectorAll('.sky').forEach(sky=>{
@@ -83,7 +65,7 @@ function hearts(el,count){
   }
 }
 
-// Only play a supplied recording, beginning with the invitation gesture.
+// Only play a supplied recording, beginning with the surprise gesture.
 const audio=new Audio(), player=$('#player'), music=$('#music'), mute=$('#mute')
 audio.loop=true
 audio.volume=0
@@ -105,37 +87,18 @@ audio.oncanplay=()=>player.hidden=false
 audio.onerror=()=>player.hidden=true
 music.onclick=()=>audio.paused?audio.play().catch(updatePlayer):audio.pause()
 mute.onclick=()=>{audio.muted=!audio.muted;updatePlayer()}
-$("#mail").onclick=$('#unwrap').onclick=()=>{
+$('#unwrap').onclick=()=>{
   if($("header").classList.contains("open"))return
   if(config.music){audio.src=config.music; music.click()}
   $('header').classList.add('open')
-  if(!reduced)setTimeout(()=>hearts($("#mail"),44),1770)
+  if(!reduced)setTimeout(()=>hearts($(".scene"),44),1770)
   setTimeout(()=>{
     $('header').remove()
     $('main').hidden=false
-    $('#photos').focus({preventScroll:true})
-    window.scrollTo(0,0)
+    const letter=$('#letter')
+    letter.focus({preventScroll:true})
+    letter.scrollIntoView({behavior:'instant'})
   },reduced?0:2900)
-}
-$('#yes').onclick=()=>{
-  $('#yes').hidden=true
-  const yay=$('#yay')
-  yay.hidden=false
-  $('#date article').hidden=true
-  yay.focus({preventScroll:true})
-  yay.scrollIntoView({behavior:'instant',block:'center'})
-  hearts($('#yay .cameo'),34)
-  if(reduced)return
-  for(let n=0;n<90;n++){
-    const piece=document.createElement('i')
-    piece.className='confetti'
-    piece.textContent=n%3?'▰':'✦'
-    piece.style.left=random()*100+'%'
-    piece.setAttribute('aria-hidden','true')
-    yay.append(piece)
-    piece.animate([{transform:'translateY(0)'},{transform:`translate(${random()*160-80}px,95vh) rotate(540deg)`}],
-      {duration:2200+random()*2400,delay:random()*1500}).onfinish=()=>piece.remove()
-  }
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('show');observer.unobserve(target)}
@@ -266,137 +229,26 @@ document.querySelectorAll('#pair div').forEach((pet,i)=>{
 })
 setInterval(()=>{if($('#pair').getBoundingClientRect().bottom>0 && $('#pair').getBoundingClientRect().top<innerHeight)hearts($('#pair'),3)},4500)
 
-// Cover only: run once, then hand back to the original idle illustrations.
-function deliverInvitation(){
-  if(reduced || !Element.prototype.animate)return
-  const cover=$('header'), scene=cover.querySelector('.scene')
-  const svgGroup=()=>document.createElementNS('http://www.w3.org/2000/svg','g')
-  const smooth=x=>x*x*(3-2*x)
-  const clamp=x=>Math.max(0,Math.min(1,x))
-  const runners=Array.from(scene.querySelectorAll('.pup'),(seated,index)=>{
-    const pup=seated.cloneNode(true)
-    seated.replaceWith(pup)
-    pup.style.cssText='transform-origin:50% 94%;transition:none;overflow:visible'
-    const shadow=pup.querySelector('ellipse'), head=pup.querySelector('.head')
-    const tail=pup.querySelector('.tail'),feet=pup.querySelector('.feet')
-    const torso=svgGroup()
-    torso.append(...Array.from(pup.children).filter(node=>!node.matches('defs,.feet')&&node!==shadow))
-    pup.insertBefore(torso,feet)
-    head.style.animation=tail.style.animation='none'
-    tail.style.transformOrigin="0 0"
-
-    // Each ear has its own pivot, including the contrasting inner ear.
-    const ears=[svgGroup(),svgGroup()]
-    for(const path of head.querySelectorAll(':scope > path')){
-      if(path.compareDocumentPosition(head.querySelector('rect')) & Node.DOCUMENT_POSITION_PRECEDING)break
-      path.getAttribute('d').match(/M[^M]+/g).forEach((part,side)=>{
-        const shape=path.cloneNode()
-        shape.setAttribute('d',part)
-        ears[side].append(shape)
-      })
-      path.remove()
-    }
-    head.prepend(...ears)
-    const legs=Array.from(feet.children).map((foot,side)=>{
-      const x=Number(foot.getAttribute('cx')), sign=side?1:-1
-      const limb=svgGroup(),paw=svgGroup()
-      const coat=index?'#fff9ec':'#bf703e'
-      limb.innerHTML=`<path d="M${x-sign*6} 168 Q${x+sign*8} 174 ${x} 196" fill="none" stroke="${coat}" stroke-width="28"/>`
-      feet.append(limb)
-      limb.append(paw)
-      paw.append(foot)
-      const pads=svgGroup()
-      pads.setAttribute('fill',index?'#674949':'#753827')
-      pads.innerHTML=`<ellipse cx="${x}" cy="202" rx="9" ry="5"/>`+
-        [-10,0,10].map(dx=>`<circle cx="${x+dx}" cy="${193+Math.abs(dx)*.23}" r="3.6"/>`).join('')
-      paw.append(pads)
-      const hind=foot.cloneNode()
-      hind.setAttribute("fill",index?"#ddcbb9":"#894322")
-      torso.before(hind)
-      return {limb,paw,pads,hind,x,sign}
-    })
-    return {pup,seated,torso,head,shadow,tail,ears,legs,index}
-  })
-
-  function stride(dog,t){
-    const {pup,torso,head,shadow,tail,ears,legs,index}=dog
-    const progress=clamp((t-index*75)/2400)
-    const approach=smooth(progress**1.22)
-    const energy=1-smooth(clamp((progress-.76)/.24))
-    const phase=2*Math.PI*(progress*5.4-.65*progress**4)+index*2
-    const bounce=Math.sin(phase)**2*energy
-    const scale=.29+.71*approach
-    const spread=matchMedia('(max-width:620px)').matches?23:65
-    // Luna's existing mirrored coordinate system also mirrors the approach.
-    pup.style.transform=`translate(${spread*(1-approach)}%,${-39*(1-approach)}%) scale(${scale})`
-    torso.setAttribute('transform',`translate(0 ${-15*bounce}) rotate(${2*Math.sin(phase)*energy} 100 155)`)
-    shadow.setAttribute('rx',85-17*bounce)
-    shadow.style.opacity=1-.45*bounce
-    head.setAttribute('transform',`translate(0 ${4*Math.cos(phase*2-.6)*energy})`)
-    tail.setAttribute('transform',`rotate(${12+24*Math.sin(phase*2)*energy} 56 157)`)
-    ears.forEach((ear,i)=>{
-      const angle=(i?1:-1)*(6+14*Math.sin(2*phase-.9))*energy
-      ear.setAttribute('transform',`rotate(${angle} ${i?149:51} 47)`)
-    })
-    for(const {limb,paw,pads,hind,x,sign} of legs){
-      const reach=sign*Math.sin(phase)*energy
-      const lift=Math.max(0,reach)
-      hind.setAttribute("transform",`translate(${sign*13*energy} ${-12*energy+9*reach})`)
-      hind.style.opacity=energy
-      limb.setAttribute('transform',`translate(${-5*sign*reach} ${-7*bounce-6*lift}) rotate(${sign*reach*13} ${x} 164)`)
-      paw.setAttribute('transform',`translate(${x} 199) scale(${1+reach*.19} ${1+lift*.5}) translate(${-x} -199)`)
-      pads.style.opacity=lift*.85
-      limb.firstChild.style.opacity=energy
-    }
-  }
-
-  function sparkle(pup){
-    const rect=pup.getBoundingClientRect()
-    const star=document.createElement('i')
-    star.setAttribute('aria-hidden','true')
-    star.textContent='✦'
-    const x=rect.left+rect.width*(.12+.76*Math.random())
-    star.style.cssText=`position:fixed;pointer-events:none;left:${x}px;top:${rect.top+rect.height*.91}px;color:#F5D77A;text-shadow:0 0 8px #D4AF37;font-size:${7+8*Math.random()}px`
-    cover.insertBefore(star,scene)
-    star.animate([{opacity:0,transform:'scale(.4)'},{opacity:.9,offset:.22},
-      {opacity:0,transform:`translate(${Math.random()*45-22}px,-38px) scale(.2)`}],
-      {duration:780,easing:'ease-out'}).onfinish=()=>star.remove()
-  }
-
-  const reveal=(el,delay,duration,frames)=>{
-    el.animate(frames,{delay,duration,fill:'backwards',easing:'ease-in-out'})
-  }
-  const mail=$('#mail'),button=$('#unwrap')
-  mail.inert=button.inert=true
-  reveal(mail,2310,970,[
-    {opacity:0,translate:'0 14%',filter:'drop-shadow(0 0 0 transparent)'},
-    {opacity:1,translate:'0 0',filter:'drop-shadow(0 0 23px #F5D77Ab3)',offset:.65},
-    {opacity:1,translate:'0 0',filter:'drop-shadow(0 0 0 transparent)'}
-  ])
-  reveal(cover.querySelector('.delivery-line'),2350,750,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}])
-  for(const paw of scene.querySelectorAll('.paw')){
-    const from=paw.classList.contains('white')?'75%':'-75%'
-    reveal(paw,2580,490,[{opacity:0,translate:from+' 50%'},{opacity:1,translate:'0 0'}])
-  }
-  reveal(button,2800,550,[{opacity:0},{opacity:1}])
-  let start,lastSpark=-120,settled=false
-  function run(now){
-    start??=now
-    const t=now-start
-    if(t<2475){
-      for(const dog of runners)stride(dog,t)
-      if(t-lastSpark>120 && t<2260){
-        runners.forEach(dog=>sparkle(dog.pup))
-        lastSpark=t
-      }
-    }else if(!settled){
-      for(const dog of runners)dog.pup.replaceWith(dog.seated)
-      settled=true
-    }
-    if(t<3000)requestAnimationFrame(run)
-    else mail.inert=button.inert=false
-  }
-  runners.forEach(dog=>stride(dog,0))
-  requestAnimationFrame(run)
-}
-deliverInvitation()
+// Dress only the cover illustrations, keeping the supper and footer unchanged.
+document.querySelectorAll('.scene .pup').forEach(dog=>{
+  const face=dog.querySelector('.head')
+  const mouth=face.querySelector('.smile').nextElementSibling
+  const voice=document.createElementNS(dog.namespaceURI,'g')
+  voice.setAttribute('class','voice')
+  mouth.before(voice)
+  voice.append(mouth,mouth.nextElementSibling)
+  face.insertAdjacentHTML('beforeend',`
+    <g transform="rotate(-9 100 30)">
+      <path fill="#a6192e" d="M55 34Q82 -44 153 4L163 16Q135 6 144 34Z"/>
+      <path d="M55 34Q101 19 145 34" fill="none" stroke="#fff4dd" stroke-width="14"/>
+      <circle cx="162" cy="16" r="10" fill="#fff4dd"/>
+    </g>`)
+  dog.insertAdjacentHTML('beforeend',`
+    <g stroke-linejoin="round">
+      <path fill="#fff4dd" d="M46 143Q76 135 100 149Q124 135 154 143V182H46Z"/>
+      <path fill="#184039" stroke="#f5d77a" stroke-width="2" d="M42 145L100 154L158 145V185L100 194L42 185ZM100 154V194"/>
+      <path fill="#f5d77a" d="M75 160v15a6 4 0 1 1 -3 -4v-12l10 4v4ZM128 157l3 9 8 2-8 3-3 9-3-9-8-3 8-2Z"/>
+      <ellipse cx="44" cy="169" rx="12" ry="14"/>
+      <ellipse cx="156" cy="169" rx="12" ry="14"/>
+    </g>`)
+})

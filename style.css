@@ -41,10 +41,6 @@ dialog .photo{width:min(76vw,700px);height:72vh;object-fit:contain}
 article{margin:auto;box-shadow:0 18px 60px #36061226;border-radius:18px;overflow:hidden}
 #letter article{background:#8B0000;max-width:710px;padding:6%;outline:1px solid #dabe8e;outline-offset:-12px}
 #message{white-space:pre-line;text-align:left;font:clamp(19px,3vw,25px)/1.55 'Snell Roundhand','Segoe Print',cursive}
-#date article{max-width:1060px;background:#650D19;display:grid;grid-template-columns:43% auto;outline:1px solid #dbaf6d;outline-offset:-10px}
-#date img{width:100%;height:100%;object-fit:cover}
-.details{padding:64px 7%}
-.details p{font:15px/1.6 Arial}
 strong{font-size:24px}
 hr{width:30%;border:0;border-top:1px solid #ca995d;margin:25px auto}
 #tree{color:#ffd381;font-size:26px;line-height:1;margin:32px}
@@ -52,7 +48,7 @@ hr{width:30%;border:0;border-top:1px solid #ca995d;margin:25px auto}
 #tree div:nth-child(odd){animation:blink 2s infinite alternate}
 .show{animation:rise 1.2s both}
 @keyframes rise{from{opacity:0;transform:translateY(45px)}}
-@media(max-width:750px){#date article{display:block}#date img{height:280px}#player{top:19px;right:19px}}
+@media(max-width:750px){#player{top:19px;right:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#rail{overflow:auto}#pause{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #photos:focus{outline:none}
@@ -61,46 +57,30 @@ hr{width:30%;border:0;border-top:1px solid #ca995d;margin:25px auto}
 #pair div:last-child svg{animation-name:lean;animation-delay:0s}
 @keyframes lean{50%,100%{translate:0 -6px}80%{translate:-12% -8px;rotate:-6deg}}
 
-/* The delivery */
-.scene{position:relative;width:min(94vw,98vh,880px);aspect-ratio:2.38;container-type:inline-size;margin:1vh 0}
+/* Christmas carolers */
+header h1{max-width:17em;width:88%;font-size:clamp(30px,min(6vw,7svh),68px);text-wrap:balance;margin:0}
+header .delivery-line{width:85%;font-style:italic;text-wrap:balance}
+#unwrap{max-width:85%;line-height:1.45}
+.scene{position:relative;display:flex;justify-content:center;width:min(90vw,72svh,630px);padding-top:clamp(18px,4svh,42px);margin-top:10px}
 .pup{width:34%;filter:drop-shadow(0 6px 4px #30031438)}
-.scene .pup{position:absolute;left:0;bottom:5%;transition:.7s .35s}
 .luna{scale:-1 1}
-.scene .luna{left:auto;right:0}
+.scene .pup{width:45%;overflow:visible;transform-origin:50% 92%;animation:carol 2.6s ease-in-out infinite}
+.scene .voice{transform-origin:105px 103px;animation:sing 1.6s ease-in-out infinite}
+.scene .luna,.scene .luna .voice,.scene .luna .eyes{animation-delay:-.32s}
+@keyframes carol{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2%)}}
+@keyframes sing{0%,38%,74%,100%{scale:1 .24}18%,57%{scale:.8 1}88%{scale:1 .72}}
+.scene i{position:absolute;left:3%;top:39%;font:clamp(20px,4vw,36px) Georgia;opacity:0;animation:melody 3.6s ease-out infinite}
+.scene i:nth-of-type(2){left:48%;top:30%;animation-delay:-1.2s}
+.scene i:nth-of-type(3){left:93%;animation-delay:-2.4s}
+@keyframes melody{20%,55%{opacity:.85}100%{translate:8px -2.5em;rotate:18deg;opacity:0}}
 .head{transform-origin:100px 120px;animation:tilt 6s infinite}
 .luna .head{animation-delay:-2s}
 @keyframes tilt{30%,65%{rotate:0deg}45%{rotate:7deg}}
-#mail{position:absolute;z-index:1;width:43%;height:62%;bottom:3%;left:28.5%;padding:0;border-radius:1cqw;background:#4c0719;box-shadow:0 2cqw 4cqw #29000a99,0 0 6cqw #ffbd5933;transition:transform .7s .3s,scale .3s;letter-spacing:.13cqw}
-#mail>div{position:absolute}
-.front,.flap{inset:0;border-radius:inherit;background:linear-gradient(120deg,#650D19,#A6192E,#670a21);border:.32cqw double #f7ca79}
-.front{clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%)}
-.flap{background:#D4AF37;clip-path:polygon(0 0,100% 0,50% 47%);transform-origin:top;transition:transform .65s 1.1s}
-.flap:before{content:'';position:absolute;inset:0 0 1cqw;background:linear-gradient(#A6192E,#60091f);clip-path:inherit}
-.ink{width:100%;bottom:8%;color:#F5D77A;font:2.65cqw Georgia}
-.ink i{display:block;text-transform:none;font:italic 2.2cqw 'Snell Roundhand',Georgia;margin-top:.45cqw}
-.note{inset:4%;border-radius:1cqw;background:#F5D77A;outline:1px solid #bb8839;outline-offset:-.7cqw;text-transform:none;font:italic 3cqw Georgia;padding-top:2cqw;transition:transform .75s 1.63s}
-.paw{position:absolute;z-index:2;left:25.5%;top:49%;width:7%;height:13%;background:radial-gradient(at 50% 20%,#eba56e,#9b4e21);border-radius:60% 60% 48% 48%;box-shadow:0 .6cqw .6cqw #36081455;transition:.5s;pointer-events:none}
-.paw:after{content:'';position:absolute;bottom:0;left:33%;width:30%;height:40%;border-inline:.23cqw solid #60361a55;border-radius:30%}
-.white{left:auto;right:25.5%;background:radial-gradient(at 50% 20%,white,#e2cdb4)}
-.open .paw{translate:-120% 80%;opacity:0}
-.open .white{translate:120% 80%}
-.open .pup{opacity:.3}
-.open #mail{transform:translateY(-20%) scale(1.17)}
-.open .flap{transform:perspective(600px) rotateX(180deg);backface-visibility:hidden}
-.open .note{transform:translateY(-69%)}
 .open{opacity:0;transition:opacity .48s 2.4s;pointer-events:none}
 header .hint{font-style:italic;color:#ffdcab;margin:0 auto 18px}
 .cameo{display:flex;align-items:center;justify-content:center;color:#D4AF37;font-size:32px}
 .cameo svg{width:min(30vw,155px)}
 @media(max-width:620px){
- .scene{aspect-ratio:1.22;margin:3vh auto}
- .scene .pup{width:47%;bottom:auto;top:0;left:4%}
- .scene .luna{left:auto;right:4%}
- #mail{width:68%;height:49%;left:16%}
- .ink{font-size:4.2cqw}.ink i{font-size:3.7cqw}
- .seal{font:6cqw/9.5cqw Georgia}.note{font-size:5cqw}
- .paw{width:10%;height:10%;top:48%;left:13%}
- .white{left:auto;right:13%}
  header{padding:56px 10px 38px}
  .ornament{font-size:18px}
 }
@@ -108,26 +88,18 @@ header .hint{font-style:italic;color:#ffdcab;margin:0 auto 18px}
 dialog button:not(:first-child){position:static;margin:10px 18px 0}
 dialog output{font-size:16px}
 dialog{max-width:96vw}
-@media(min-width:621px){header{padding:36px 12px}.scene{width:min(94vw,91vh,880px)}}
+@media(min-width:621px){header{padding:36px 12px}}
 @media(max-width:380px){header p{font-size:14px}#unwrap{letter-spacing:1px;padding-inline:18px}}
 
 [hidden]{display:none!important}
 #player{position:fixed;top:18px;right:18px;z-index:8}
 #player button{background:#650D19;border-color:#D4AF37}
-header{gap:clamp(22px,4vh,48px)}
+header{gap:clamp(10px,2svh,24px)}
 header .ornament{color:#F5D77A}
 section+section:before{content:"────  ✦  ────";display:block;margin:-48px auto 40px;color:#D4AF37}
 #letter{background:linear-gradient(#650D19,#A6192E,#650D19)}
 #letter article{background:radial-gradient(#A6192E,#650D19);outline-color:#D4AF37}
 #message{font-family:"Snell Roundhand","Segoe Print",Georgia,serif}
-.seal{position:absolute;left:41%;width:18%;aspect-ratio:1;top:27%;filter:drop-shadow(0 .5cqw .4cqw #650D19)}
-.seal:before,.seal:after{content:"♥";position:absolute;inset:0;font:8cqw/.9 Georgia;background:linear-gradient(135deg,#C5A028 10%,#F5D77A 42%,#C5A028 65%,#F5D77A);background-clip:text;color:transparent;clip-path:polygon(0 0,52% 0,46% 48%,54% 57%,49% 100%,0 100%);transition:.43s .85s}
-.seal:after{clip-path:polygon(51% 0,100% 0,100% 100%,48% 100%,53% 57%,45% 48%)}
-.open .seal:before{transform:translate(-48%,36%) rotate(-38deg);opacity:0}
-.open .seal:after{transform:translate(48%,36%) rotate(38deg);opacity:0}
-@media(max-width:620px){.seal:before,.seal:after{font-size:13cqw}}
-#mail:after{content:"✦";position:absolute;top:13%;left:23%;color:#F5D77A;animation:blink 1.4s infinite alternate;text-shadow:21cqw 0 #D4AF37}
-.open #mail:after{display:none}
 dialog{background:#650D19;border:1px solid #D4AF37}
 dialog button:first-child{position:absolute;top:8px;right:8px}
 #photos #rail{--height:100svh;margin:0;max-width:none;mask-image:none}
@@ -162,28 +134,7 @@ dialog button:first-child{position:absolute;top:8px;right:8px}
 #track button:focus-visible{outline:3px solid #F5D77A;outline-offset:4px}
 #track button:hover{z-index:1}
 .smile{display:none}
-#yay{position:relative;overflow:hidden;padding:68px 4% 42px;background:radial-gradient(#A6192E,#650D19);border:1px solid #D4AF37;border-radius:22px;max-width:980px;margin:auto}
-#yay .cameo svg{width:min(36vw,220px);animation:jump .65s ease-in-out infinite alternate}
-#yay .cameo .luna{animation-delay:-.31s}
-#yay .smile{display:block}
-#yay .tail{animation-duration:.105s}
-#yay .head{animation-duration:1.2s}
-#yay .feet{animation:cheer .32s infinite alternate;transform-origin:center}
-#yay h2{animation:rise .55s both}
-#yay strong,#yay p{display:block;animation:rise .6s .45s both}
-#yay p{animation-delay:.85s}
-.confetti{position:absolute;top:-40px;color:#F5D77A;pointer-events:none}
-@keyframes jump{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-19%) rotate(7deg)}}
-@keyframes cheer{to{transform:translateY(-15px) rotate(8deg)}}
 footer .pup{animation:float 3s infinite alternate}
-#yay .cameo{color:#F5D77A}
-#yay .pup{overflow:visible}
-
-header .delivery-line{
-  margin:0 20px calc(-1 * clamp(12px,2vh,24px));
-  font-style:italic;
-  text-wrap:balance;
-}
 
 #photos{position:relative;isolation:isolate}
 .gold-dust{
