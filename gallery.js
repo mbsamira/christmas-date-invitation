@@ -61,4 +61,40 @@ window.galleryFiles = [
   decodeURIComponent("%49%4d%47%5f%39%30%36%33%2e%6a%70%67"),
   "IMG_9270.jpg",
   decodeURIComponent("%49%4d%47%5f%39%37%39%35%2e%6a%70%67"),
+  // Added photos keep their own numbers even when interleaved in the animation.
+  "IMG_0939.jpg",
+  "IMG_0005.jpg",
+  "IMG_3910.jpg",
+  "IMG_2177 2.jpg",
+  "IMG_6542.jpg",
+  "IMG_0975.jpg",
+  "IMG_2707.jpg",
+  "IMG_4267.jpg",
+  "IMG_1857.jpg",
+  "IMG_4175.jpg",
+  "IMG_8230.jpg",
+  "IMG_0009.jpg",
+  "IMG_3995 2.jpg",
+  "IMG_1157.jpg",
+  "IMG_4360.jpg",
+  "before I love you.jpg",
+  "IMG_0343.jpg",
+  "IMG_7266.jpg",
+  "IMG_3849.jpg",
+  "IMG_1424.jpg",
+  "IMG_4228.jpg",
+  "IMG_9298.jpg",
+  "IMG_4528.jpg",
+  "i said yes.jpg",
+  "IMG_0651.jpg",
+  "IMG_0661.jpg",
+  "IMG_3541.jpg",
 ];
+
+window.galleryOriginals = {
+  "IMG_3661.jpg": "IMG_3661 2.jpg",
+  "IMG_5442 2.jpg": "IMG_5442 2 2.jpg",
+  "IMG_6035.jpg": "IMG_6035 2.jpg",
+  "IMG_6670.jpg": "IMG_6670 2.jpg"
+};
+window.galleryBatchStarts = [62, 86];

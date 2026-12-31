@@ -1,0 +1,167 @@
+header.night {
+  padding:54px 6% 38px;
+  gap:clamp(10px,1.8svh,18px);
+}
+header.night,main {
+  isolation:isolate;
+  color:#831c42;
+  background:
+    radial-gradient(ellipse at 50% 59%,#fff8da 0%,transparent 53%),
+    radial-gradient(ellipse at 50% 12%,#ffefe2 5%,transparent 64%),
+    radial-gradient(ellipse at 0 72%,#ffc284,transparent 44%),
+    radial-gradient(ellipse at 100% 26%,#ffcf91,transparent 42%),
+    linear-gradient(145deg,#ff8396,#ffc1b4 46%,#ff8192);
+}
+header.night::before {
+  border-color:#fff6ccbd;
+  outline-color:#fff9da70;
+  box-shadow:inset 0 0 28px #fff6cb44;
+}
+.sky {z-index:-1}
+.sky i {color:#fffdf1;text-shadow:0 0 6px #ffb534}
+.sky .light {
+  background:#fffbe1;
+  filter:blur(2px);
+  box-shadow:0 0 18px 8px #fff0ab99;
+}
+.sky::before {
+  content:"";
+  position:absolute;
+  inset:-3%;
+  --glow:#fffde887 25%,#fff4d859 66%,transparent 73%;
+  background:
+    radial-gradient(circle 5vmin at 7% 13%,var(--glow)),
+    radial-gradient(circle 2vmin at 11% 18%,var(--glow)),
+    radial-gradient(circle 3vmin at 90% 11%,var(--glow)),
+    radial-gradient(circle 7vmin at 98% 42%,var(--glow)),
+    radial-gradient(circle 4vmin at 86% 77%,var(--glow)),
+    radial-gradient(circle 8vmin at 94% 84%,var(--glow)),
+    radial-gradient(circle 3vmin at 9% 74%,var(--glow)),
+    radial-gradient(circle 6vmin at 16% 94%,var(--glow));
+  animation:champagne 10s ease-in-out infinite alternate;
+}
+@keyframes champagne {from{opacity:.55}to{transform:translateY(-1.5%)}}
+@media(prefers-reduced-motion:reduce){
+  .sky::before {animation:none}
+}
+header h1 {width:100%;font-size:clamp(34px,5.3vw,68px);outline:none}
+header .delivery-line {color:#76213e;width:100%;margin:0;font-size:clamp(16px,1.6vw,21px)}
+#talk,#play,#route {position:relative;display:flex;justify-content:center;gap:12px}
+#talk {width:min(100%,720px);align-items:flex-end;margin:19px 0 8px}
+#talk div {
+  --paper:#fff7dc;
+  --edge:#ecac57;
+  --badge:#ffdf94;
+  --ink:#803810;
+  --tip:50%;
+  position:relative;width:50%;padding:23px 20px 16px;
+  background:linear-gradient(#fffefa,var(--paper) 90%);
+  border:2px solid var(--edge);
+  border-radius:40px 32px 42px 29px;
+  box-shadow:inset 0 2px 0 white,0 7px 15px #ab503322;
+  color:#552338;font:500 clamp(15px,1.4vw,18px)/1.4 "Avenir Next","Trebuchet MS",sans-serif;
+  text-wrap:pretty;overflow-wrap:anywhere;
+  transform-origin:var(--tip) bottom;
+  animation:bubblePop .5s both;
+}
+#talk .Luna {
+  --paper:#ffebef;
+  --edge:#ef93aa;
+  --badge:#ffc3d1;
+  --ink:#982451;
+  border-radius:31px 42px 28px 40px;
+}
+#talk div::after {
+  content:"";position:absolute;bottom:-13px;left:calc(var(--tip) - 10px);
+  width:19px;height:19px;background:var(--paper);
+  border:solid var(--edge);border-width:0 2px 2px 0;
+  border-radius:0 0 6px;transform:rotate(45deg) skew(-7deg,-7deg);
+}
+#talk strong {
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:var(--badge);color:var(--ink);border:2px solid white;
+  border-radius:30px;padding:3px 13px;white-space:nowrap;
+  font:bold 15px/1.25 "Avenir Next","Trebuchet MS",sans-serif;
+  box-shadow:0 2px 5px #9744201a;
+}
+#talk .Luna strong {transform:translateX(-50%) rotate(4deg)}
+#talk strong::before {content:"♥";margin-right:5px;color:#b74732}
+#talk .Luna strong::before {content:"✦";color:#ad2758}
+#talk span {display:block;animation:readLine .75s both}
+#talk div+div,#talk div+div span {animation-delay:1.65s}
+#talk div:only-child {width:100%}
+#talk .Zhongli:only-child {--tip:25%}
+#talk .Luna:only-child {--tip:75%}
+@keyframes bubblePop {
+  from {opacity:0;scale:.88;translate:0 6px}
+  68% {opacity:1;scale:1.025}
+  to {opacity:1;scale:1}
+}
+.scene {width:min(100%,720px);justify-content:space-around;margin:0;padding:4px 0}
+.scene .pup {width:min(44%,23svh,195px)}
+.playing .pup {width:min(33%,15svh)}
+.playing h1 {font-size:clamp(28px,4vw,44px)}
+#play {width:min(100%,680px);flex-wrap:wrap;align-items:center}
+header button {max-width:100%;font: bold 17px/1.25 Georgia;letter-spacing:0;text-transform:none;padding:14px 22px;overflow-wrap:anywhere}
+header .secondary {background:#90234a;color:#ffedcf}
+header button:hover {box-shadow:0 0 24px #ffcf704a}
+#play figure {width:100%;margin:0;color:#641731;overflow-wrap:anywhere}
+#play img {display:block;max-width:100%;max-height:38svh;margin:12px auto;border:6px solid ivory;border-radius:6px;animation:bloom .6s both}
+#route {flex-wrap:wrap;max-width:100%;gap:10px;margin:6px 0}
+#route i {
+  width:19px;height:20px;opacity:.28;transform:rotate(-24deg);
+  background:radial-gradient(ellipse 6px 5px at 50% 73%,gold 95%,transparent),
+  radial-gradient(ellipse 2px 3px at 13% 40%,gold 90%,transparent),
+  radial-gradient(ellipse 2px 3px at 38% 19%,gold 90%,transparent),
+  radial-gradient(ellipse 2px 3px at 65% 19%,gold 90%,transparent),
+  radial-gradient(ellipse 2px 3px at 88% 40%,gold 90%,transparent)
+}
+#route i:nth-child(even){transform:translateY(-5px) rotate(24deg)}
+#route .gold {opacity:1;filter:drop-shadow(0 1px 1px #a75300);animation:bloom .5s both}
+[data-mood=happy] .scene .pup {animation:leap .48s alternate 6}
+[data-mood=happy] .scene .tail {animation-duration:.12s}
+[data-mood=giggle] .scene .head {animation-duration:.65s}
+[data-mood=sad] .scene :is(.smile,.smile+ellipse,.smile+ellipse+ellipse) {opacity:0}
+[data-mood=sad] .scene .head {animation:none;transform:translateY(9px) rotate(-9deg)}
+[data-mood=sad] .scene .tail {animation:none;transform:rotate(-40deg)}
+[data-mood=sad] .eyes g:first-child path {transform:rotate(-20deg)}
+[data-mood=sad] .eyes g:last-child path {transform:rotate(20deg)}
+@keyframes bloom {from{opacity:0;scale:.8}}
+@keyframes readLine {from{opacity:0;translate:0 5px}}
+@keyframes leap {to{translate:0 -17px;rotate:5deg}}
+@media(max-width:620px){
+  header.night {padding-top:66px}
+  #talk {gap:7px}
+  #talk div {padding:20px 9px 13px;font-size:clamp(14px,3.8vw,16px)}
+  #play button {width:100%;padding:13px 8px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  header * {animation:none!important;transition:none!important}
+}
+
+/* One balloon at a time, anchored over the speaking guide. */
+.introducing {cursor:pointer;touch-action:manipulation}
+#talk.welcome {min-height:122px;justify-content:flex-start}
+#talk.welcome:focus-visible {outline:2px solid #982451;outline-offset:6px;border-radius:30px}
+#talk.welcome div:only-child {
+  width:64%;--tip:39%;animation:welcomeIn .28s ease-out;
+  transition:opacity .19s ease,translate .19s ease
+}
+#talk.welcome .Luna:only-child {margin-left:auto;--tip:61%}
+#talk.welcome div.leaving {opacity:0;translate:0 4px;animation:none}
+#talk.welcome span {animation:none}
+#talk.welcome i {font-style:normal;visibility:hidden}
+#play.waiting {visibility:hidden}
+#talk.welcome ~ #play:not(.waiting) {animation:readLine .45s both}
+#talk.welcome ~ .scene .pup {animation:none}
+#talk.welcome ~ .scene .tail {animation-duration:1.3s}
+#talk.welcome ~ .scene .head {animation-duration:9s}
+#talk.welcome ~ .scene .speaking {animation:helloHop .54s ease-in-out}
+#talk.welcome ~ .scene .speaking .tail {animation-duration:.34s}
+#talk.welcome ~ .scene .speaking .head {animation-duration:2.8s;animation-delay:0s}
+@keyframes welcomeIn {from{opacity:0;translate:0 5px}}
+@keyframes helloHop {45%{translate:0 -7px;rotate:2deg}}
+@media(max-width:620px) {
+  #talk.welcome div:only-child {width:100%;--tip:25%}
+  #talk.welcome .Luna:only-child {--tip:75%}
+}

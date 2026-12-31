@@ -1,0 +1,26 @@
+#story nav {align-items:center;gap:10px}
+#story nav button,.gallery-nav button,#play .guided,#unwrap,#return {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;width:auto;padding:5px 16px;
+  border:1px solid #dfa955;border-radius:30px;
+  background:#ffedc8;color:#76213e;box-shadow:0 2px 5px #993d421a;
+  font:600 16px/1.25 Georgia,serif;letter-spacing:0;text-transform:none;
+  transition:background-color .2s,box-shadow .2s
+}
+#story nav .rose,.gallery-nav #replay,#play .guided.rose,#unwrap {background:#ffdee3}
+#story #back,#return {background:#fff7e9;font-weight:normal;font-size:15px}
+#story .guided,#play .guided,.gallery-nav .guided {padding-left:9px}
+.guided .pup {width:36px;flex:none;overflow:visible}
+#back .pup {width:29px}
+.guided .tail {animation-duration:.8s}
+.guided:is(:hover,:focus-visible) .tail {animation-duration:.32s}
+:is(#story,.gallery-nav,#play) .guided:hover,#unwrap:hover,#return:hover {
+  scale:1;box-shadow:0 2px 8px #9e52252e
+}
+@media(max-width:370px){
+  #story nav button,.gallery-nav button {gap:4px;padding-right:10px;font-size:15px}
+  .guided .pup {width:30px}
+}
+
+.gallery-nav button {padding:4px 12px;font-size:15px}
+.gallery-nav .guided .pup {width:28px}

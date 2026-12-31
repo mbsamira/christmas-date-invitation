@@ -1,32 +1,48 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Christmas Surprise for Mahal ko ❤️</title>
+<title>Our 2026 Memory Adventure</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="adventure.css">
+<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="ending.css">
+<link rel="stylesheet" href="guides.css">
 <body>
 <div id="player" hidden><button id="music" aria-label="Play music">▶</button><button id="mute" aria-label="Mute music">♫</button></div>
 <div class="gold-dust" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="night">
 <div class="sky" aria-hidden="true"></div>
-<div class="ornament">✧　❄　✧</div>
-<h1>Special Christmas carolers have arrived for you!</h1>
-<div class="scene" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></div>
-<p class="delivery-line">Zhongli and Luna are here to bring you a little Christmas cheer and lots of love from Mami.</p>
-<button id="unwrap">Open Your Christmas Surprise</button>
+<div id="route"></div>
+<h1 tabindex="-1" hidden></h1>
+<p class="delivery-line" hidden></p>
+<div id="talk" aria-live="polite"></div>
+<div class="scene" aria-hidden="true"></div>
+<div id="play"></div>
+<button id="unwrap" hidden>Open Letter ❤️</button>
 </header>
 <main hidden>
-<section id="memories" aria-labelledby="memory-heading">
-<article id="letter" tabindex="0" aria-label="Mahal ko">
-<div id="message"></div>
-</article>
-<div id="photos">
-<div class="memory-title">
-<h2 id="memory-heading">Here’s our 2026, Mahal ko.</h2>
+<article id="story" hidden>
+<div id="progress"></div>
+<div id="spread">
+<div id="album"></div>
+<div id="page">
+<h2 tabindex="-1"></h2>
+<div id="prose"></div>
 </div>
+</div>
+<nav><button id="back">Back</button><button id="forward">Continue 🐾</button></nav>
+</article>
+<div id="photos" hidden>
+<nav class="gallery-nav"><button id="return">Back</button><button id="replay">Replay</button></nav>
+<div class="memory-title">
+<small>✦ Memory archive ✦</small>
+</div>
+<h2 id="memory-heading">To more beautiful memories together, <span>Mahal ko. ❤️</span></h2>
 <div id="rail"><div id="track"></div></div>
+<button id="collect" aria-live="polite"></button>
 <button id="pause">Pause gallery</button>
 </div>
-</section>
+
 </main>
-<dialog><button aria-label="Close">×</button><div id="large"></div><button aria-label="Previous photo">‹</button><output></output><button aria-label="Next photo">›</button></dialog>
+<dialog><button aria-label="Close">×</button><div id="found" role="status"></div><div id="large"></div><button aria-label="Previous photo">‹</button><output></output><button aria-label="Next photo">›</button></dialog>
 <script src="gallery.js"></script>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script><script src="guides.js"></script><script src="memories.js"></script><script src="adventure.js"></script><script src="chapters.js"></script><script src="ending.js"></script></body></html>

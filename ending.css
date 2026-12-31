@@ -1,0 +1,415 @@
+#story {
+  position:relative;isolation:isolate;overflow:hidden;color:var(--ink);
+  min-height:100svh;padding:64px 5vw 32px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:clamp(18px,4vh,46px)
+}
+#story:before {
+  content:"";position:absolute;inset:12px;border-radius:24px;
+  border:1px solid #fff9cc;outline:1px solid #ffffff60;outline-offset:4px;pointer-events:none
+}
+/* Let the middle row grow if the reader uses large text. */
+#story {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr 54px;
+  justify-items:center;min-height:100dvh;overflow:visible;
+  padding:clamp(24px,4dvh,44px) 4vw clamp(22px,3dvh,36px);
+  gap:clamp(12px,2.3dvh,26px)
+}
+#story nav {align-self:center;z-index:2}
+#story #page h2 {
+  font-size:clamp(30px,min(3.1vw,5.2dvh),52px);
+  margin-bottom:clamp(10px,1.7dvh,20px)
+}
+#progress {color:#ac2850;font-size:20px;letter-spacing:3px;line-height:1}
+#spread {display:flex;align-items:center;gap:3vw;width:min(100%,1520px)}
+#album,#page {flex:1;min-width:0;position:relative}
+#page {
+  padding:clamp(22px,min(2.6vw,3.6dvh),40px);background:linear-gradient(150deg,#fffef3f7,#fff1e2ea);
+  border:1px solid white;border-radius:32px;box-shadow:var(--lift);
+  outline:1px solid #dfad636e;outline-offset:-9px
+}
+#page h2 {
+  font-size:clamp(32px,3.3vw,54px);text-wrap:balance;outline:none;margin:0 auto 20px;
+  font-style:italic;line-height:1.08
+}
+#prose {color:#592335;text-align:left;font:clamp(16px,min(1.48vw,2.4dvh),21px)/1.48 Georgia,serif}
+#prose p {max-width:36em;margin:0 auto .64em;text-wrap:pretty}
+#prose p:last-child {margin-bottom:0}
+.signature {font-style:italic;font-weight:bold}
+#story nav {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+main nav button {
+  text-transform:none;letter-spacing:0;font: bold 17px Georgia;padding:14px 22px;
+  background:var(--berry);color:white;box-shadow:var(--lift)
+}
+main #back,main #replay {background:#fff6df;color:var(--ink)}
+.reel {
+  display:flex;justify-content:center;align-items:center;position:relative;
+  gap:clamp(12px,1.4vw,24px);--limit:57dvh
+}
+.reel button {
+  display:block;min-width:0;max-width:100%;padding:6px 6px 12px;
+  border-radius:10px;background:#fffdf5;line-height:0;
+  box-shadow:0 12px 25px #77333738;
+  animation:driftUp 6s ease-in-out infinite alternate;rotate:-2deg
+}
+.reel button:nth-child(even){rotate:2deg;animation-delay:-3s}
+.reel button:is(:hover,:focus-visible){z-index:2;scale:1.02}
+.reel .photo {
+  display:block;width:auto;height:auto;max-width:100%;max-height:var(--limit);
+  object-fit:contain;border-radius:0;background:transparent;margin:auto
+}
+@keyframes driftUp {to{translate:0 -9px}}
+.glow .reel button {box-shadow:0 0 0 4px #f7c867,0 0 62px 18px #fff8ae;animation:driftUp 6s infinite alternate,focusPhoto 14s infinite alternate}
+@keyframes focusPhoto {to{scale:1.035}}
+.collage #spread,.close #spread,.wishes #spread {flex-direction:row-reverse}
+.glow #page {flex:1.4}
+.collage #page {flex:1.16}
+.glow #prose p,.collage #prose p,.journey #prose p {max-width:none}
+.collage .reel {
+  display:grid;justify-items:center;grid-template-columns:repeat(3,minmax(0,1fr));
+  --limit:24dvh;row-gap:clamp(16px,2.5dvh,30px)
+}
+.collage .reel {grid-template-columns:repeat(6,minmax(0,1fr));width:100%;margin:auto}
+.collage button {grid-column:span 2}
+.collage button:nth-child(4) {grid-column:2 / span 2}
+.collage #prose p {animation:readLine .85s both}
+.collage #prose p:nth-child(2) {animation-delay:.85s}
+.collage #prose p:nth-child(3) {animation-delay:1.7s}
+.prayer {background:linear-gradient(155deg,#e0bad082,#fff8e088,#f5c9d2ab)}
+.prayer #album:before,.prayer #album:after {
+  content:"✧　✦　 ·　 ✧";position:absolute;top:8%;left:0;color:white;
+  text-shadow:0 0 10px gold;font-size:clamp(20px,3vw,44px);animation:blink 3s infinite alternate
+}
+.prayer #album:after {top:82%;left:auto;right:0}
+.prayer #album:before,.prayer #album:after {z-index:-1}
+.prayer .reel button {rotate:0;box-shadow:0 0 45px #fff}
+.close .reel {--limit:46dvh}
+.close .reel button:last-child {margin-top:12%}
+
+#album aside {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  margin:clamp(12px,2.2dvh,24px) auto 0;gap:10px;width:min(100%,390px)
+}
+#album aside svg {width:65px;flex:none}
+#album aside div {
+  background:#fff6e8;padding:10px 16px;border:1px solid var(--trim);
+  border-radius:20px 20px 20px 4px;box-shadow:var(--lift);font:16px/1.3 Georgia
+}
+#album aside b {display:block;color:var(--berry)}
+.wishes .reel button {max-width:58%}
+.wishes .reel .pup {position:absolute;width:20%;bottom:-4%;left:0;animation:leap .6s alternate 6}
+.wishes .reel .luna {left:auto;right:0}
+.fireworks {position:absolute;inset:0;overflow:clip;z-index:-1;pointer-events:none}
+.spark {position:absolute;pointer-events:none;z-index:-1;color:#fff9ae;text-shadow:0 0 5px #fb8612;font:24px Georgia}
+.spark:nth-child(8n) {color:#ce3861}
+.gallery-nav {position:absolute;top:10px;left:12px;z-index:4;display:flex;gap:6px;align-items:center}
+#photos {overflow:hidden}
+@media(min-width:851px) and (max-height:700px), (min-width:851px) and (max-width:1100px) {
+  #story {padding:20px 3vw;gap:10px}
+  #story #page h2 {font-size:29px}
+  #prose {font-size:16px;line-height:1.36}
+  #page {padding:20px}
+  .glow #page,.collage #page {flex:1.45}
+  #album aside {margin-top:10px}
+}
+@media(max-width:850px){
+  #story {
+    height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;
+    padding:60px 0 max(18px,env(safe-area-inset-bottom));gap:6px
+  }
+  #story #spread {
+    flex-direction:column;gap:22px;height:100%;padding:22px 6% 16px;
+    overflow:auto;scrollbar-width:thin;scrollbar-color:#dc9165 transparent
+  }
+  #story #album {margin-top:auto}
+  #story #page {margin-bottom:auto}
+  #story #album {width:min(100%,460px);flex:none}
+  #story #page {flex:none;width:100%;padding:24px 21px}
+  #story #page h2 {font-size:clamp(28px,6vw,34px)}
+  #prose {font-size:17px;line-height:1.5}
+  .reel {--limit:38svh;gap:8px}
+  .reel button {padding:3px 3px 8px}
+  .collage .reel {--limit:20svh;row-gap:14px}
+  #album aside {margin-top:12px}
+  #story nav {gap:7px}
+  main nav button {font-size:15px;padding:13px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #album .reel button {animation:none}
+}
+
+/* Scrapbook details stay inside the letter's photo area. */
+#album .reel {isolation:isolate;--paper:#fff9ea;--rose:#a53550;--foil:#c58b42}
+#album .reel button {
+  position:relative;border-radius:4px;transition:scale .25s,box-shadow .25s;
+  box-shadow:0 2px 3px #743b3424,0 9px 16px #743b3424;
+}
+#album .reel::before,#album .reel::after,
+#album .reel button::before,#album .reel button::after {
+  position:absolute;pointer-events:none
+}
+#album .reel button::after {
+  color:var(--rose);font:italic 16px/1 Georgia,serif;text-transform:none;letter-spacing:0
+}
+
+/* A keepsake cinema ticket, with a detachable stub. */
+.glow .reel {--limit:62dvh}
+#album .reel button:focus-visible {outline:3px solid var(--rose);outline-offset:5px}
+.glow #album .reel button {
+  padding:11px 11px 52px;background:var(--paper);
+  box-shadow:0 0 0 2px #dba758,0 0 40px #fff6a4,0 14px 24px #95464144
+}
+.glow .reel button:before {
+  content:'';height:10px;bottom:32px;inset-inline:0;
+  background:radial-gradient(circle,#e1b382 2px,transparent 2.5px) 0 50%/11px 10px
+}
+.glow #album .reel button:after {
+  content:'★   MOVIE DATE    ·    ADMIT TWO   ★';bottom:11px;inset-inline:0;
+  font:bold clamp(10px,1vw,14px)/1.1 Georgia;letter-spacing:.13em
+}
+
+/* Checked stationery and strips of translucent washi. */
+.collage .reel {--limit:25dvh}
+.collage .reel:before {
+  content:'';inset:-3% -2% -2%;rotate:-1deg;z-index:-1;border:5px solid #fffaeb;
+  background:repeating-linear-gradient(90deg,#eb9f802b 0 9px,transparent 9px 18px),
+    repeating-linear-gradient(#eb9f802b 0 9px,transparent 9px 18px),#fff2dc;
+  box-shadow:0 6px 16px #87392d26
+}
+:is(.collage,.close) .reel button:before {
+  content:'';width:54%;height:clamp(13px,2dvh,21px);left:23%;top:0;translate:0 -78%;rotate:-7deg;
+  background:repeating-linear-gradient(115deg,#e782858c 0 5px,#ffd5c9be 5px 10px);
+  clip-path:polygon(0 0,100% 0,97% 30%,100% 60%,96% 100%,0 100%,3% 66%,0 33%,3% 15%)
+}
+.collage .reel button:nth-child(even):before {rotate:8deg;filter:hue-rotate(30deg)}
+.collage #album aside {margin-top:clamp(24px,4dvh,42px)}
+
+/* A gold-lined arch around the prayer portrait. */
+.prayer .reel {--limit:62dvh}
+.prayer #album .reel button {
+  background:linear-gradient(#fffaf0,#ffe6de);padding:40px 14px 18px;
+  border-radius:50% 50% 6px 6px / 34px 34px 6px 6px;
+  outline:1px solid #d9ac67;outline-offset:-6px;
+  box-shadow:0 0 0 3px ivory,0 0 34px #fffef4,0 14px 22px #93504933
+}
+.prayer #album .reel button:after {
+  content:'✧  ✦  ✧';inset-inline:0;top:16px;color:#b27633;letter-spacing:.3em
+}
+.prayer .reel:before {
+  content:'';inset:4% 15%;rotate:7deg;z-index:-1;background:#fffcdfaa;
+  border:1px solid #fffefa;box-shadow:0 5px 16px #af757530
+}
+
+/* Paired love notes joined by a tiny paper heart. */
+.close .reel {gap:3%;--limit:56dvh}
+.close #album .reel button {padding:9px 9px 33px}
+.close .reel button:last-child {margin-top:10%}
+.close #album .reel button:after {content:'You';inset-inline:0;bottom:8px;font-size:19px}
+.close #album .reel button:last-child:after {content:'& me'}
+.close .reel:after {
+  content:'♥';left:50%;top:51%;translate:-50% -50%;rotate:9deg;
+  color:#cd4562;font:30px/1 Georgia;text-shadow:0 2px ivory,1px 3px 4px #80304044
+}
+
+/* A New Year postcard with a gilded seal. */
+.wishes .reel {--limit:62dvh}
+.wishes .reel:before {
+  content:'';z-index:-1;inset:14% 7%;rotate:6deg;
+  background:linear-gradient(145deg,#fff7dc,#ffe1ce) padding-box,
+    repeating-linear-gradient(45deg,#da7281 0 9px,ivory 9px 17px,#e5b354 17px 26px,ivory 26px 34px) border-box;
+  border:7px solid transparent;box-shadow:0 8px 22px #96294533
+}
+.wishes #album .reel button {padding:9px 9px 20px;outline:1px solid #e0af5b;outline-offset:-4px}
+.wishes #album .reel button:after {
+  content:'2027';bottom:-17px;left:50%;translate:-50%;rotate:-6deg;
+  padding:8px 15px;background:var(--rose);color:#fff1b3;border:2px solid #f5cb78;
+  border-radius:50%;letter-spacing:2px;font:italic bold 16px Georgia
+}
+@media(max-width:850px){
+  .glow .reel,.prayer .reel,.wishes .reel {--limit:41svh}
+  .close .reel {--limit:36svh}
+  .collage .reel {--limit:23svh}
+  .collage .reel {width:97%}
+  .wishes .reel {margin-bottom:14px}
+  .glow #album .reel button:after {letter-spacing:0}
+}
+
+/* Paper layers behind the prints, never over the image area. */
+#story {
+  --stationery:repeating-linear-gradient(0deg,#c3936110 0 1px,transparent 1px 5px),#fff4dd;
+  --heart-sketch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpath d='M47 77C24 57-6 27 11 12Q28-4 47 31C66-9 98 1 91 25Q85 46 41 79M17 25Q20 13 30 22' fill='none' stroke='%23b33d58' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+.glow .reel:before,.close .reel:before {
+  content:"";z-index:-1;inset:3% 9%;rotate:6deg;
+  background:var(--stationery);border:1px solid #efcda2;box-shadow:0 6px 18px #80352b30
+}
+.glow .reel:after,.close .reel:after {
+  content:"";width:clamp(34px,4vw,65px);aspect-ratio:1;
+  background:var(--heart-sketch) center/74% no-repeat,#fff6df;
+  border-radius:50%;box-shadow:0 3px 7px #65322030;rotate:12deg
+}
+.glow .reel:after {right:2%;bottom:1%;z-index:1}
+.close .reel:before {inset:7% 1%;rotate:-5deg;background:repeating-linear-gradient(0deg,#af886e29 0 1px,transparent 1px 22px),#fff4dd}
+.close .reel:after {top:98%;width:38px}
+.wishes .reel:after {
+  content:"✧  ✦  ✧";right:9%;top:22%;color:#b57635;
+  font:clamp(14px,1.4vw,26px) Georgia;rotate:8deg;z-index:-1
+}
+@media(min-width:851px) {
+  #story #spread {width:min(100%,1700px);gap:2.6vw}
+  :is(.growth,.close) #album {flex:1.34}
+  .close .reel {gap:2%}
+  .collage #album aside {margin-top:2.8dvh}
+  /* A full-height lead print beside a pair of stacked snapshot columns. */
+  .collage #album {flex:1.23}
+  .collage .reel {grid-template-columns:1.83fr 1fr 1fr;gap:2dvh 1vw}
+  .collage .reel button {grid-column:auto}
+  .collage .reel button:first-child {grid-row:span 2;--limit:50dvh;rotate:-1deg}
+
+}
+@media(min-width:851px) and (max-height:700px) {
+  .collage .reel {--limit:21dvh}
+  .collage .reel button:first-child {--limit:44dvh}
+}
+
+/* Ink sprigs on the edges of the prayer mount. */
+.prayer .reel:after {
+  content:"";width:18%;height:55%;right:5%;bottom:4%;z-index:-1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 260'%3E%3Cg stroke='%23966040' fill='none' stroke-linecap='round' stroke-width='2.4'%3E%3Cpath d='M9 253Q85 130 70 32M33 208Q36 176 18 151M49 165Q88 141 97 125M60 129Q37 112 26 89M69 87Q91 64 100 53'/%3E%3Cpath fill='%23be966e' d='M30 182Q4 174 8 142Q30 154 30 182M63 156Q98 153 103 120Q67 135 63 156M56 124Q19 123 24 89Q45 91 56 124M75 81Q103 78 102 50Q82 58 75 81'/%3E%3Cpath fill='%23e7a59a' d='M70 42Q51 28 56 14L65 19L70 5L77 16L86 8Q90 32 70 42Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat
+}
+@media(max-width:850px) {
+  .glow .reel:after {right:0;bottom:-4px}
+  .prayer .reel:after {right:0}
+}
+@media(max-width:850px) {
+  .close #album .reel button {padding:5px 4px 31px}
+
+}
+
+/* Growing Together — a tall keepsake print and four smaller snapshots. */
+.growth .reel {
+  display:grid;grid-template-columns:1fr .66fr 1.12fr;
+  grid-template-areas:"square run portrait" "cinema steps portrait";
+  align-items:center;justify-items:center;gap:clamp(12px,1.2vw,22px);
+  --limit:28dvh;width:min(100%,86dvh);margin:auto
+}
+.growth .reel:before,.growth .reel:after {
+  content:"";z-index:-1;inset:-3% -2%;rotate:2deg;
+  background:var(--stationery);box-shadow:0 7px 16px #79351d29
+}
+.growth .reel:after {
+  inset:1% 3% -3% -1%;rotate:-3deg;border:4px solid #fff9ec;
+  background:radial-gradient(#ab6e5144 1px,transparent 1px) 0 0/12px 12px,#f4d4bc
+}
+.growth .reel button:nth-child(1) {grid-area:square;rotate:-3deg}
+.growth .reel button:nth-child(2) {grid-area:portrait;--limit:56dvh;rotate:2deg}
+.growth .reel button:nth-child(3) {grid-area:run;rotate:1deg}
+.growth .reel button:nth-child(4) {grid-area:cinema;rotate:2deg}
+.growth .reel button:nth-child(5) {grid-area:steps;rotate:-2deg}
+.growth #album .reel button:nth-child(2) {
+  padding-bottom:32px;box-shadow:0 0 0 2px #e1b17b,0 8px 20px #70301e3b
+}
+.growth #album .reel button:nth-child(2):after {
+  content:"Together  ♥";bottom:7px;inset-inline:0;
+  font:italic clamp(15px,1.4vw,23px)/1 Georgia
+}
+.growth .reel button:nth-child(odd):before {
+  content:"";top:-9px;left:50%;translate:-50%;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff3d5,#e59785 35%,#a0414e);
+  box-shadow:0 2px 3px #72332a66
+}
+.growth .reel button:nth-child(even):before {
+  content:"";width:48%;height:16px;top:-12px;left:26%;rotate:-4deg;
+  background:repeating-linear-gradient(55deg,#ffecafa6 0 5px,#edb564ad 5px 9px)
+}
+@media(max-width:850px){
+  .growth .reel {
+    width:94%;grid-template-columns:1.15fr 1fr 1fr;gap:13px 8px;
+    grid-template-areas:"square square portrait" "run cinema steps";
+    --limit:23svh
+  }
+  .growth .reel button:nth-child(2) {--limit:25svh}
+  .growth #album .reel button:nth-child(2):after {font-size:13px}
+}
+
+/* To More Adventures: a single upright reel beside the letter. */
+.journey #spread {flex-direction:row-reverse}
+.journey #album {flex:1.1}
+.journey #album aside {margin-top:12px}
+.journey #album .reel {
+  display:block;width:min(100%,76dvh);height:63dvh;margin:auto;
+  overflow:clip;border-radius:30px;background:#fff3df61;
+  mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)
+}
+.journey #album .reel button {
+  position:absolute;inset:0 0 auto;display:block;margin:auto;width:fit-content;
+  max-width:100%;padding:0;border:0;background:none;box-shadow:none;
+  animation:none;rotate:none;scale:none;transition:none
+}
+.journey #album .reel .photo {
+  display:block;max-width:100%;max-height:40dvh;width:auto;height:auto;
+  border-radius:14px;object-fit:contain
+}
+.journey #album .reel button:focus-visible {outline-offset:-4px}
+@media(max-width:850px){
+  .journey #album .reel {height:min(54svh,490px)}
+  .journey #album .reel .photo {max-height:min(34svh,310px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey #album .reel {overflow-y:auto;mask-image:none}
+  .journey #album .reel button {position:relative;margin:8px auto}
+}
+@media(min-width:851px) and (max-height:710px){
+  .journey #album .reel {height:58dvh}
+  .journey #album .reel .photo {max-height:37dvh}
+  .journey #album aside {margin-top:6px}
+}
+
+/* Favorite memories: the letter sits above two independent, full-width tracks. */
+#story.montage {
+  padding:19px 0 18px;gap:10px;grid-template-rows:auto 1fr 52px
+}
+#story.montage #spread {
+  align-self:stretch;width:100%;flex-direction:column-reverse;gap:12px
+}
+#story.montage #page {
+  width:min(86%,1140px);flex:none;padding:16px 32px 19px;border-radius:24px
+}
+#story.montage h2 {font-size:clamp(28px,4.4dvh,44px);margin-bottom:8px}
+.montage #prose {text-align:center;font-size:clamp(16px,2.2dvh,20px);line-height:1.4}
+.montage #prose p {max-width:none;text-wrap:balance}
+#story.montage #album {
+  width:100%;flex:1 0 275px;display:grid;grid-template-rows:1fr auto;gap:7px
+}
+.montage .streams {
+  position:relative;overflow:clip;
+  mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)
+}
+.montage .stream,.montage .strip {display:flex;flex:none}
+.montage .stream {
+  position:absolute;inset:3px 0 calc(50% + 4px);will-change:transform
+}
+.montage .stream + .stream {inset:calc(50% + 4px) 0 3px}
+.montage .strip {height:100%;gap:8px;padding-right:8px;width:max-content}
+.montage .strip button {
+  flex:none;height:100%;padding:4px;background:#fff9ee;border:0;border-radius:13px;
+  box-shadow:0 2px 6px #7a253335;scale:1;transition:box-shadow .25s
+}
+.montage .strip button:hover {box-shadow:0 0 0 2px #ffc560}
+.montage .strip .photo {
+  display:block;height:100%;width:auto;object-fit:contain;border-radius:9px;background:none
+}
+.montage #album aside {margin:0 auto;width:auto}
+.montage #album aside svg {width:44px}
+.montage #album aside div {font-size:15px;padding:6px 13px}
+.montage #album aside b {display:inline;margin-right:8px}
+@media(max-width:850px){
+  #story.montage {padding:60px 0 16px;grid-template-rows:auto minmax(0,1fr) auto}
+  #story.montage #spread {padding:0 0 8px;flex-direction:column}
+  #story.montage #page {order:-1;width:92%;margin:0;padding:17px 19px}
+  #story.montage #album {flex:1 0 350px;margin:0}
+  .montage #album aside {max-width:94%}
+}
+@media(prefers-reduced-motion:reduce) {
+  .montage .stream {overflow-x:auto;will-change:auto}
+  .montage .streams {mask-image:none}
+}
